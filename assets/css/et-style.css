@@ -1,0 +1,344 @@
+/* ============================================================
+   Zupportly Frontend Styles — v5
+   ============================================================ */
+
+/* ============================================================
+   CHAT BUBBLE BUTTON
+   ============================================================ */
+.et-bubble {
+	position:fixed; bottom:24px; right:24px;
+	background:linear-gradient(135deg,#4f46e5 0%,#2271b1 100%);
+	color:#fff; width:58px; height:58px; border-radius:50%;
+	display:flex; align-items:center; justify-content:center;
+	cursor:pointer; box-shadow:0 4px 20px rgba(79,70,229,.45);
+	z-index:99999; transition:transform .3s,box-shadow .3s;
+	border:none; outline:none;
+}
+.et-bubble:hover { transform:scale(1.08); box-shadow:0 6px 28px rgba(79,70,229,.6); }
+.et-bubble .dashicons { font-size:26px; width:26px; height:26px; }
+
+/* ============================================================
+   CHAT FORM CONTAINER
+   ============================================================ */
+.et-form-container {
+	position:fixed; bottom:96px; right:24px;
+	background:#fff; border-radius:18px;
+	box-shadow:0 12px 48px rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.06);
+	width:350px; z-index:99999; overflow:hidden;
+	opacity:0; transform:translateY(14px) scale(.97);
+	transition:opacity .25s ease, transform .25s ease;
+	pointer-events:none;
+}
+.et-form-container.visible {
+	opacity:1; transform:translateY(0) scale(1);
+	pointer-events:all;
+}
+
+/* ---- Header ---- */
+.et-header {
+	display:flex; align-items:center; gap:12px;
+	background:linear-gradient(135deg,#1e1b4b 0%,#2271b1 100%);
+	padding:15px 16px;
+	position:relative;
+}
+.et-agent-thumbs {
+	position:relative; width:70px; height:38px; flex-shrink:0;
+}
+.et-thumb {
+	position:absolute; bottom:0;
+	width:36px; height:36px; border-radius:50%;
+	color:#fff; display:flex; align-items:center; justify-content:center;
+	font-size:13px; font-weight:700;
+	border:2px solid rgba(255,255,255,.8);
+	box-shadow:0 2px 6px rgba(0,0,0,.2);
+	overflow:hidden;
+}
+.et-header-text {
+	flex:1; min-width:0;
+}
+.et-header-text h3 {
+	margin:0 0 3px; font-size:15px; font-weight:700; color:#fff;
+	display:flex; align-items:center; gap:6px; line-height:1;
+}
+/* ✅ Online dot — inline next to "Support" text */
+.et-online-dot {
+	display:inline-block; width:9px; height:9px;
+	background:#4ade80; border-radius:50%;
+	border:1.5px solid rgba(255,255,255,.6);
+	box-shadow:0 0 6px rgba(74,222,128,.7);
+	flex-shrink:0;
+}
+.et-header-sub {
+	display:block; font-size:11px; color:rgba(255,255,255,.7); line-height:1;
+}
+
+/* ---- Close button ---- */
+.et-close-btn {
+	flex-shrink:0;
+	width:30px; height:30px;
+	background:rgba(255,255,255,.15);
+	border:1px solid rgba(255,255,255,.25);
+	color:#fff; border-radius:50%; cursor:pointer;
+	font-size:20px; line-height:1;
+	display:flex; align-items:center; justify-content:center;
+	transition:background .2s; padding:0;
+	/* Ensure it sits above everything */
+	position:relative; z-index:2;
+}
+.et-close-btn:hover { background:rgba(255,255,255,.3); }
+
+/* ---- Form body ---- */
+.et-form-container form {
+	display:flex; flex-direction:column;
+	padding:16px 18px 18px;
+	max-height:70vh; overflow-y:auto;
+}
+.et-form-container label {
+	font-size:12px; font-weight:600; color:#374151; margin-top:10px; display:block;
+}
+.et-form-container label:first-child { margin-top:0; }
+.et-form-container input,
+.et-form-container select,
+.et-form-container textarea {
+	margin-top:5px; padding:10px 12px;
+	border:1.5px solid #e5e7eb; border-radius:8px;
+	font-size:13px; background:#f9fafb;
+	transition:border-color .2s, box-shadow .2s; width:100%;
+	box-sizing:border-box;
+}
+.et-form-container input:focus,
+.et-form-container select:focus,
+.et-form-container textarea:focus {
+	border-color:#4f46e5; background:#fff; outline:none;
+	box-shadow:0 0 0 3px rgba(79,70,229,.1);
+}
+.et-form-container textarea { min-height:80px; resize:none; }
+.et-form-container button[type="submit"] {
+	margin-top:16px; padding:12px; font-size:14px; font-weight:700;
+	background:linear-gradient(135deg,#4f46e5,#2271b1); color:#fff;
+	border:none; border-radius:10px; cursor:pointer; transition:opacity .2s;
+}
+.et-form-container button[type="submit"]:hover { opacity:.88; }
+.et-form-container button[type="submit"]:disabled { opacity:.6; cursor:default; }
+
+/* Response message */
+#et-response { margin:0 18px 14px; padding:10px 14px; border-radius:8px; font-size:13px; display:none; }
+#et-response.success { background:#f0fdf4; border:1px solid #a7f3d0; color:#065f46; display:block; }
+#et-response.error   { background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; display:block; }
+
+/* Textarea + image upload */
+.et-textarea-wrapper { position:relative; }
+.et-upload-icon { position:absolute; bottom:9px; right:9px; cursor:pointer; color:#9ca3af; transition:color .2s; }
+.et-upload-icon:hover { color:#4f46e5; }
+.et-upload-icon .dashicons { font-size:20px; width:20px; height:20px; }
+
+/* ============================================================
+   CUSTOMER TICKET LOOKUP PAGE (shortcode)
+   ============================================================ */
+.ztv-lookup-wrap {
+	max-width:680px; margin:40px auto; padding:0 20px; font-family:inherit;
+}
+.ztv-lookup-card {
+	background:#fff; border-radius:18px; padding:42px 48px;
+	box-shadow:0 4px 32px rgba(0,0,0,.1); text-align:center;
+}
+@media(max-width:600px){ .ztv-lookup-card{ padding:28px 22px; } }
+.ztv-lookup-icon { margin-bottom:16px; }
+.ztv-lookup-icon .dashicons {
+	font-size:48px; width:48px; height:48px; color:#4f46e5;
+	background:#ede9fe; border-radius:50%; padding:12px; box-sizing:content-box;
+}
+.ztv-lookup-card h2 { margin:0 0 8px; font-size:24px; font-weight:700; color:#1e1b4b; }
+.ztv-lookup-card > p { margin:0 0 28px; font-size:15px; color:#6b7280; }
+
+.ztv-lookup-form { text-align:left; }
+.ztv-lookup-fields { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:18px; }
+@media(max-width:520px){ .ztv-lookup-fields{ grid-template-columns:1fr; } }
+.ztv-field label {
+	display:flex; align-items:center; gap:5px;
+	font-size:12px; font-weight:700; color:#374151;
+	text-transform:uppercase; letter-spacing:.05em; margin-bottom:7px;
+}
+.ztv-field label .dashicons { font-size:14px; width:14px; height:14px; color:#4f46e5; }
+.ztv-field input {
+	width:100%; padding:12px 14px; border:1.5px solid #e5e7eb; border-radius:10px;
+	font-size:14px; background:#f9fafb; transition:border-color .2s; box-sizing:border-box;
+}
+.ztv-field input:focus { border-color:#4f46e5; background:#fff; outline:none; box-shadow:0 0 0 3px rgba(79,70,229,.1); }
+.ztv-lookup-btn {
+	width:100%; padding:14px; font-size:15px; font-weight:700;
+	background:linear-gradient(135deg,#4f46e5,#2271b1);
+	color:#fff; border:none; border-radius:11px; cursor:pointer;
+	display:flex; align-items:center; justify-content:center; gap:8px;
+	transition:opacity .2s;
+}
+.ztv-lookup-btn:hover { opacity:.88; }
+.ztv-lookup-btn:disabled { opacity:.65; cursor:default; }
+.ztv-lookup-btn .dashicons { font-size:18px; width:18px; height:18px; }
+.ztv-error-msg {
+	margin-top:16px; padding:12px 18px; background:#fef2f2;
+	border:1px solid #fca5a5; border-radius:10px; color:#991b1b;
+	font-size:14px; display:flex; align-items:center; gap:8px;
+}
+.ztv-error-msg .dashicons { font-size:18px; width:18px; height:18px; flex-shrink:0; }
+
+/* ============================================================
+   CUSTOMER TICKET VIEW — WIDER, BETTER UI
+   ============================================================ */
+.ztv-ticket-wrap {
+	max-width:860px;   /* wider than before */
+	margin:30px auto;
+	font-family:inherit;
+	padding:0 16px;
+}
+
+/* ---- Ticket header card ---- */
+.ztv-header {
+	background:linear-gradient(135deg,#1e1b4b 0%,#312e81 100%);
+	color:#fff; border-radius:16px 16px 0 0; padding:26px 32px;
+}
+.ztv-header-top {
+	display:flex; justify-content:space-between; align-items:flex-start;
+	flex-wrap:wrap; gap:12px; margin-bottom:14px;
+}
+.ztv-subject { margin:0 0 6px; font-size:20px; font-weight:700; color:#fff; }
+.ztv-ticket-id {
+	display:inline-block; font-size:12px; font-family:monospace;
+	background:rgba(255,255,255,.15); padding:3px 12px; border-radius:20px;
+	color:rgba(255,255,255,.9); letter-spacing:.03em;
+}
+.ztv-status-pill {
+	display:inline-flex; align-items:center; padding:6px 16px;
+	border-radius:20px; font-size:12px; font-weight:700;
+	text-transform:uppercase; letter-spacing:.05em; white-space:nowrap;
+}
+.ztv-status-new      { background:rgba(59,130,246,.9); color:#fff; }
+.ztv-status-progress { background:rgba(245,158,11,.9); color:#fff; }
+.ztv-status-solved   { background:rgba(16,185,129,.9); color:#fff; }
+.ztv-status-closed   { background:rgba(107,114,128,.9); color:#fff; }
+
+.ztv-meta-bar {
+	display:flex; align-items:center; gap:20px;
+	font-size:13px; color:rgba(255,255,255,.8); flex-wrap:wrap;
+}
+.ztv-meta-bar .dashicons { font-size:14px; width:14px; height:14px; vertical-align:middle; margin-right:3px; opacity:.8; }
+.ztv-agent-av { width:22px; height:22px; border-radius:50%; object-fit:cover; vertical-align:middle; margin-right:5px; border:1.5px solid rgba(255,255,255,.4); }
+.ztv-agent-initial {
+	display:inline-flex; align-items:center; justify-content:center;
+	width:22px; height:22px; border-radius:50%;
+	background:rgba(255,255,255,.25); font-size:11px; font-weight:700;
+	vertical-align:middle; margin-right:5px;
+}
+
+/* ---- Conversation ---- */
+.ztv-conversation {
+	background:#f4f4f8;
+	border-left:1px solid #e2e3ec; border-right:1px solid #e2e3ec;
+	padding:28px 32px 20px;
+	display:flex; flex-direction:column; gap:20px;
+}
+
+/* Message rows */
+.ztv-msg { display:flex; align-items:flex-start; gap:12px; }
+.ztv-msg-customer { flex-direction:row; }
+.ztv-msg-agent    { flex-direction:row-reverse; }
+
+.ztv-msg-av {
+	width:40px; height:40px; border-radius:50%; flex-shrink:0;
+	display:flex; align-items:center; justify-content:center;
+	overflow:hidden; font-size:18px; color:#fff;
+}
+.ztv-av-customer { background:linear-gradient(135deg,#4f46e5,#7c3aed); }
+.ztv-av-agent    { background:linear-gradient(135deg,#0891b2,#0e7490); }
+.ztv-av-customer .dashicons,
+.ztv-av-agent .dashicons { font-size:20px; width:20px; height:20px; }
+
+.ztv-msg-body { display:flex; flex-direction:column; max-width:72%; }
+.ztv-msg-agent    .ztv-msg-body { align-items:flex-end; }
+.ztv-msg-customer .ztv-msg-body { align-items:flex-start; }
+
+.ztv-msg-author {
+	font-size:11px; font-weight:700; text-transform:uppercase;
+	letter-spacing:.05em; color:#9ca3af; margin-bottom:6px;
+}
+.ztv-msg-bubble {
+	padding:14px 18px; border-radius:14px; font-size:14px;
+	line-height:1.65; word-break:break-word;
+	box-shadow:0 1px 4px rgba(0,0,0,.07);
+}
+.ztv-msg-customer .ztv-msg-bubble {
+	background:#fff; border:1px solid #e5e7eb; border-top-left-radius:3px;
+}
+.ztv-msg-agent .ztv-msg-bubble {
+	background:#dde9ff; border:1px solid #c3d4ff; border-top-right-radius:3px; color:#1e1b4b;
+}
+.ztv-attachment { display:block; margin-top:10px; }
+.ztv-attachment img { max-width:220px; border-radius:10px; border:1px solid #e5e7eb; display:block; }
+
+/* ---- Reply section ---- */
+.ztv-reply-section {
+	background:#fff;
+	border:1px solid #e2e3ec; border-top:none;
+	border-radius:0 0 16px 16px;
+	padding:20px 32px 24px;
+}
+.ztv-reply-input-wrap {
+	display:flex; align-items:flex-end; gap:10px;
+	border:1.5px solid #e5e7eb; border-radius:14px;
+	background:#f9fafb; padding:12px 16px;
+	transition:border-color .2s, box-shadow .2s;
+}
+.ztv-reply-input-wrap:focus-within {
+	border-color:#4f46e5; background:#fff;
+	box-shadow:0 0 0 3px rgba(79,70,229,.1);
+}
+.ztv-reply-input-wrap textarea {
+	flex:1; border:none !important; background:transparent !important;
+	resize:none; padding:0 !important; font-size:14px; min-height:64px;
+	outline:none !important; box-shadow:none !important; line-height:1.5;
+}
+.ztv-reply-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.ztv-attach-label { cursor:pointer; color:#9ca3af; transition:color .2s; }
+.ztv-attach-label:hover { color:#4f46e5; }
+.ztv-attach-label .dashicons { font-size:22px; width:22px; height:22px; }
+.ztv-submit-btn {
+	width:40px; height:40px; border-radius:50%; border:none;
+	background:linear-gradient(135deg,#4f46e5,#2271b1);
+	color:#fff; cursor:pointer;
+	display:flex; align-items:center; justify-content:center;
+	flex-shrink:0; transition:opacity .2s; box-shadow:0 2px 8px rgba(79,70,229,.35);
+}
+.ztv-submit-btn:hover { opacity:.85; }
+.ztv-submit-btn:disabled { opacity:.5; cursor:default; }
+.ztv-submit-btn .dashicons { font-size:18px; width:18px; height:18px; }
+
+#et-reply-response { margin-top:12px; padding:10px 14px; border-radius:8px; font-size:13px; display:none; }
+#et-reply-response.success { background:#f0fdf4; border:1px solid #a7f3d0; color:#065f46; display:block; }
+#et-reply-response.error   { background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; display:block; }
+
+.ztv-close-btn {
+	margin-top:14px; padding:10px 18px; font-size:13px; font-weight:600;
+	background:#f9fafb; border:1.5px solid #e5e7eb; border-radius:9px;
+	cursor:pointer; color:#6b7280;
+	display:inline-flex; align-items:center; gap:6px;
+	transition:border-color .2s, color .2s;
+}
+.ztv-close-btn:hover { border-color:#d63638; color:#d63638; }
+.ztv-close-btn .dashicons { font-size:15px; width:15px; height:15px; }
+
+.ztv-closed-notice {
+	background:#fff; border:1px solid #e2e3ec; border-top:none;
+	border-radius:0 0 16px 16px; padding:22px 32px;
+	display:flex; align-items:center; gap:12px; color:#6b7280; font-size:14px;
+}
+.ztv-closed-notice .dashicons { font-size:22px; width:22px; height:22px; flex-shrink:0; color:#9ca3af; }
+
+/* Responsive */
+@media(max-width:640px){
+	.ztv-ticket-wrap { padding:0 10px; }
+	.ztv-header { padding:18px 18px; }
+	.ztv-conversation { padding:18px 16px; }
+	.ztv-reply-section { padding:16px 16px 20px; }
+	.ztv-msg-body { max-width:88%; }
+	.ztv-closed-notice { padding:16px 18px; }
+}
